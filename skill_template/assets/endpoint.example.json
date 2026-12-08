@@ -1,0 +1,4 @@
+{
+  "mcp_url": "https://your-static-domain.ngrok-free.app/mcp",
+  "auth_key": "YOUR_AUTO_GENERATED_BEARER_TOKEN"
+}

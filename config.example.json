@@ -1,0 +1,25 @@
+{
+  "host": "127.0.0.1",
+  "port": 18765,
+  "auth": {
+    "token": ""
+  },
+  "engine": {
+    "enable_b_transaction": true
+  },
+  "tunnel": {
+    "mode": "ngrok",
+    "ngrok_domain": "your-static-domain.ngrok-free.app",
+    "named_tunnel": "",
+    "public_url": ""
+  },
+  "relay": {
+    "enabled": false,
+    "url": "",
+    "secret": ""
+  },
+  "defaults": {
+    "shell_timeout_sec": 30,
+    "max_output_bytes": 65536
+  }
+}

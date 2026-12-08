@@ -1,0 +1,28 @@
+# Local credentials & runtime state (NEVER COMMIT)
+config.json
+runtime.json
+windows-pc-bridge-skill.zip
+skill_template/assets/endpoint.json
+*.secret
+*.key
+*.pem
+.env
+.env.*
+
+# Atomic pre-write rollback snapshots & desktop captures
+.bridge_history/
+mcp_captures/
+pc_captures/
+arena_captures/
+arena_results/
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
