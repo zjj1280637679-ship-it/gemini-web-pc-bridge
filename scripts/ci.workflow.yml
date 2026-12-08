@@ -1,0 +1,83 @@
+name: CI Lint & Secret Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-secret-gate:
+    name: Pyflakes & Zero-Secret Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (full history for secret scan)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pyflakes
+        run: python -m pip install --upgrade pip pyflakes
+
+      - name: Run pyflakes static analysis
+        run: pyflakes .
+
+      - name: Run detector self-tests & full repo/history secret gate
+        run: |
+          python scripts/ci_guard.py --self-test
+          python scripts/ci_guard.py
+
+      - name: Run Gitleaks git history scan
+        run: |
+          GITLEAKS_VER="8.21.2"
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VER}/gitleaks_${GITLEAKS_VER}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks git --no-banner --redact --verbose .
+
+  windows-runtime-smoke:
+    name: Windows Runtime & PowerShell AST Gate
+    runs-on: windows-latest
+    needs: lint-and-secret-gate
+    env:
+      BRIDGE_TOKEN: ci_ephemeral_test_token_00000000
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install runtime dependencies & pyflakes
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyflakes
+
+      - name: Validate PowerShell launcher AST (start.ps1)
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD/start.ps1", [ref]$tokens, [ref]$errors)
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.ToString() }
+            exit 1
+          }
+          Write-Host "[OK] start.ps1 PowerShell AST parsed with 0 syntax errors."
+
+      - name: Run pyflakes & MCP JSON-RPC protocol smoke test on Windows
+        run: |
+          pyflakes .
+          python -c "import server, bridge_daemon; init = server._handle_rpc_item({'jsonrpc':'2.0','id':1,'method':'initialize','params':{}}); assert init['result']['serverInfo']['version'] == '2.3.0'; tools = server._handle_rpc_item({'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}}); assert len(tools['result']['tools']) == 15; print('[OK] Windows MCP server smoke test passed: 15 tools registered.')"
