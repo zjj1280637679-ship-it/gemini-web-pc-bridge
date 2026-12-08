@@ -1,5 +1,6 @@
 # Gemini Web PC Bridge（Gemini 网页端 Windows 远程协作桥）
 
+[![CI Lint & Secret Gate](https://github.com/zjj1280637679-ship-it/gemini-web-pc-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/zjj1280637679-ship-it/gemini-web-pc-bridge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-38bdf8.svg)](https://www.python.org/)
 [![MCP Streamable-HTTP](https://img.shields.io/badge/MCP-2025--03--26_Streamable--HTTP-8b5cf6.svg)](https://modelcontextprotocol.io/)
@@ -111,6 +112,8 @@ gemini-web-pc-bridge/
 ├── launcher_ui.py          # 深色主题 Tkinter 桌面控制台（支持免重启热切换 A/B 双核）
 ├── start.ps1               # PowerShell 命令行一键启停脚本
 ├── bench_arena.py          # 第一性原理桥接能力指数（BCI）基准评测场
+├── scripts/ci_guard.py     # 防密钥/私有域名/本地路径泄漏与 Schema 校验 CI 门禁脚本
+├── .github/workflows/      # GitHub Actions 自动化门禁（pyflakes + Gitleaks + Windows 冒烟）
 ├── config.example.json     # 零敏感信息配置模板
 └── skill_template/         # 自动注入端点并打包为 windows-pc-bridge-skill.zip 的技能模板
     ├── SKILL.md

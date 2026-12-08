@@ -1,5 +1,6 @@
 # Gemini Web PC Bridge
 
+[![CI Lint & Secret Gate](https://github.com/zjj1280637679-ship-it/gemini-web-pc-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/zjj1280637679-ship-it/gemini-web-pc-bridge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-38bdf8.svg)](https://www.python.org/)
 [![MCP Streamable-HTTP](https://img.shields.io/badge/MCP-2025--03--26_Streamable--HTTP-8b5cf6.svg)](https://modelcontextprotocol.io/)
@@ -137,6 +138,8 @@ gemini-web-pc-bridge/
 ├── launcher_ui.py          # Dark-mode Tkinter desktop control panel with live A/B engine toggle
 ├── start.ps1               # Headless PowerShell launcher & status poller
 ├── bench_arena.py          # First-Principles Bridge Capability Index (BCI) benchmark suite
+├── scripts/ci_guard.py     # Zero-secret, PII & MCP schema CI gate (also scans git history)
+├── .github/workflows/      # GitHub Actions CI (pyflakes + ci_guard + Gitleaks + Windows smoke)
 ├── config.example.json     # Sanitized configuration template
 └── skill_template/         # Template auto-packaged into windows-pc-bridge-skill.zip
     ├── SKILL.md
